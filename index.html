@@ -96,13 +96,13 @@ function setMute(m){muted=m;store.set('ls_mute',m?'1':'0');if(master)master.gain
 function buzz(ms){try{navigator.vibrate&&navigator.vibrate(ms)}catch(e){}}
 
 /* ---------- Layout & Szenerie ---------- */
-let W=180,H=320,S=2,CX=90,GROUND=290,PEAK=230,HW=80,HH=60,MX=90,MY=225,TOPI=0,BOTI=0;
+let W=180,H=320,S=2,CX=90,GROUND=290,PEAK=230,HW=80,HH=60,MX=90,MY=225,TOPI=0,BOTI=0,SHOT_V=215,GREN_V=260;
 let surf=new Int16Array(1);const bg=document.createElement('canvas'),fires=[],ash=[],glints=[];let spire={x:0,y:0};
 const surfAt=x=>{x=Math.round(x);return x<0||x>=W?GROUND:surf[x];};
 function layout(){const iw=innerWidth,ih=innerHeight;S=Math.max(1,Math.round(Math.min(iw,ih)/180));W=Math.ceil(iw/S);H=Math.ceil(ih/S);
  cv.width=W;cv.height=H;cv.style.width=W*S+'px';cv.style.height=H*S+'px';g.imageSmoothingEnabled=false;
  const cs=getComputedStyle(probe);TOPI=Math.ceil(parseFloat(cs.paddingTop)/S)||0;BOTI=Math.ceil(parseFloat(cs.paddingBottom)/S)||0;
- CX=W>>1;GROUND=H-Math.max(22,Math.round(H*.09))-BOTI;HH=clamp(Math.round((GROUND-TOPI)*.24),34,80);HW=Math.min(Math.round(W*.44),Math.round(HH*3.4));PEAK=GROUND-HH;MX=CX;MY=PEAK-6;buildScene();}
+ CX=W>>1;GROUND=H-Math.max(22,Math.round(H*.09))-BOTI;HH=clamp(Math.round((GROUND-TOPI)*.24),34,80);HW=Math.min(Math.round(W*.44),Math.round(HH*3.4));PEAK=GROUND-HH;MX=CX;MY=PEAK-6;const sky=MY-TOPI;SHOT_V=Math.max(215,Math.sqrt(2*120*sky*1.2));GREN_V=Math.max(260,Math.sqrt(2*165*sky*1.05));buildScene();}
 function buildScene(){
  bg.width=W;bg.height=H;const c=bg.getContext('2d'),r=rng32(31);fires.length=0;glints.length=0;
  const gr=c.createLinearGradient(0,0,0,GROUND);gr.addColorStop(0,'#120a18');gr.addColorStop(.45,'#2a1022');gr.addColorStop(.8,'#6a1e20');gr.addColorStop(1,'#c8522a');c.fillStyle=gr;c.fillRect(0,0,W,GROUND);
@@ -187,12 +187,12 @@ function kill(e,quiet){e.dead=true;combo++;mult=Math.min(8,1+Math.floor(combo/5)
  if(e.type!=='boss'&&R()<ch){const k=['esp','jam','shield','spread','med'][Math.floor(R()*5)];crates.push({x:clamp(e.x,8,W-8),y:Math.min(e.y,PEAK-10),vy:-30,k,t:0});}}
 
 /* ---------- Waffen ---------- */
-function fireSingle(tx,ty){if(fireCD>0)return;const a=Math.atan2(ty-MY,tx-MX),sp=215;aimA=a;
+function fireSingle(tx,ty){if(fireCD>0)return;const a=Math.atan2(ty-MY,tx-MX),sp=SHOT_V;aimA=a;
  const angs=pw.spread>0?[a-.12,a,a+.12]:[a];
  for(const q of angs)shots.push({k:'b',x:MX+Math.cos(q)*5,y:MY+Math.sin(q)*5,vx:Math.cos(q)*sp,vy:Math.sin(q)*sp,gr:120,r:1.5,dmg:1,hits:[],hit:false,trail:[]});
  fireCD=.11;sfx('shoot');}
 function grenadeParams(){const dx=ptr.sx-ptr.x,dy=ptr.sy-ptr.y,len=Math.hypot(dx,dy),ref=Math.min(W,H)*.34,pow=clamp(len/ref,0,1),ch=clamp(((performance.now()-ptr.t0)/1000-HOLD)/CHARGE_T,0,1);
- return{dx,dy,len,pow,ch,a:Math.atan2(dy,dx),sp:70+190*pow,rad:Math.round(9+ch*25),dmg:2+Math.round(ch*4)};}
+ return{dx,dy,len,pow,ch,a:Math.atan2(dy,dx),sp:70+(GREN_V-70)*pow,rad:Math.round(9+ch*25),dmg:2+Math.round(ch*4)};}
 function fireGrenade(p){const angs=pw.spread>0?[p.a-.1,p.a,p.a+.1]:[p.a];aimA=p.a;
  for(const q of angs)shots.push({k:'gr',x:MX+Math.cos(q)*5,y:MY+Math.sin(q)*5,vx:Math.cos(q)*p.sp,vy:Math.sin(q)*p.sp,gr:165,r:2.5,rad:pw.spread>0?Math.round(p.rad*.75):p.rad,dmg:p.dmg,ch:p.ch,hit:false,trail:[],spin:0});
  fireCD=.25;sfx('throw');}
