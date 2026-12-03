@@ -6,6 +6,8 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#120a18">
 <title>Letztes Signal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Silkscreen&display=swap" rel="stylesheet">
 <style>
 /*
 VOICE: Endzeit-Arcade, rau, knapp, deutsch
@@ -16,11 +18,46 @@ LAYOUT: Canvas füllt das Gerät hochkant wie quer, HUD unter der Safe-Area
 */
 html,body{margin:0;height:100%;background:#120a18;overflow:hidden;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;overscroll-behavior:none}
 canvas{position:fixed;left:0;top:0;image-rendering:pixelated;image-rendering:crisp-edges;display:block}
+body.desk{background:radial-gradient(ellipse at 50% 120%,#3a1420 0%,#160b16 45%,#0b0710 100%)}
+body.desk #c{cursor:crosshair;box-shadow:0 0 0 3px #2a1022,0 0 0 4px #4a2030,0 0 60px rgba(200,82,42,.28)}
+.pan{position:fixed;top:50%;transform:translateY(-50%);width:228px;font:11px/1.7 'Silkscreen',ui-monospace,monospace;color:#d8d0c8;display:none;pointer-events:none}
+body.panels .pan{display:block}
+.pan h1{font-size:30px;line-height:1;margin:0 0 4px;color:#f4f0e8;font-weight:400;letter-spacing:1px}.pan h1 span{display:block;color:#ff3a30}
+.pan h2{font-size:12px;font-weight:400;margin:22px 0 8px;color:#ffd94a;border-bottom:1px solid #3a1a28;padding-bottom:4px}
+.pan p{margin:8px 0 0;color:#a8a0a8}
+.pan dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:6px 12px;align-items:center}
+.pan dt{color:#f4f0e8;white-space:nowrap}.pan dd{margin:0;color:#a8a0a8}
+.pan kbd{font:inherit;color:#0b0710;background:#d8d0c8;padding:0 5px;border-radius:2px}
+.pan canvas.ic{position:static;display:block;margin:auto}
+.pan .best{font-size:22px;color:#ffd94a;margin-top:4px}
+#pl{text-align:left}#pr{text-align:left}
 #probe{position:fixed;top:0;left:0;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom);visibility:hidden;pointer-events:none}
 </style>
 </head>
 <body>
 <canvas id="c"></canvas>
+<aside class="pan" id="pl">
+<h1>LETZTES<span>SIGNAL</span></h1>
+<p>Die KI hat die Macht übernommen. Du bist der letzte Mensch. Halte den Schrottberg.</p>
+<h2>Steuerung</h2>
+<dl>
+<dt>Klick</dt><dd>Einzelschuss im Bogen</dd>
+<dt>Halten</dt><dd>Granate aufladen</dd>
+<dt>Ziehen</dt><dd>zielen wie eine Schleuder</dd>
+<dt>Loslassen</dt><dd>Wurf mit Flächenschaden</dd>
+</dl>
+<p>Länger laden heißt größere Explosion. Auf die Parabel achten!</p>
+<h2>Tasten</h2>
+<dl><dt><kbd>Enter</kbd></dt><dd>Start</dd><dt><kbd>P</kbd></dt><dd>Pause</dd><dt><kbd>M</kbd></dt><dd>Ton an/aus</dd></dl>
+<h2>Bestwert</h2><div class="best" id="bestv">0</div>
+</aside>
+<aside class="pan" id="pr">
+<h2 style="margin-top:0">Die Maschinen</h2>
+<dl id="foes"></dl>
+<h2>Versorgung</h2>
+<p style="margin:0 0 8px">Kisten abschießen:</p>
+<dl id="pups"></dl>
+</aside>
 <div id="probe"></div>
 <script>
 {
@@ -99,8 +136,14 @@ function buzz(ms){try{navigator.vibrate&&navigator.vibrate(ms)}catch(e){}}
 let W=180,H=320,S=2,CX=90,GROUND=290,PEAK=230,HW=80,HH=60,MX=90,MY=225,TOPI=0,BOTI=0,SHOT_V=215,GREN_V=260;
 let surf=new Int16Array(1);const bg=document.createElement('canvas'),fires=[],ash=[],glints=[];let spire={x:0,y:0};
 const surfAt=x=>{x=Math.round(x);return x<0||x>=W?GROUND:surf[x];};
-function layout(){const iw=innerWidth,ih=innerHeight;S=Math.max(1,Math.round(Math.min(iw,ih)/180));W=Math.ceil(iw/S);H=Math.ceil(ih/S);
- cv.width=W;cv.height=H;cv.style.width=W*S+'px';cv.style.height=H*S+'px';g.imageSmoothingEnabled=false;
+let OX=0,DESK=false,PANELS=false;
+function layout(){const iw=innerWidth,ih=innerHeight;DESK=iw>=760&&matchMedia('(hover:hover) and (pointer:fine)').matches;
+ if(DESK){S=Math.max(1,Math.floor(ih/240));H=Math.ceil(ih/S);PANELS=iw>=1000;const avail=PANELS?iw-2*(228+56):iw-40;W=Math.min(Math.floor(avail/S),Math.round(H*1.6));
+  if(W<H*.85&&PANELS){PANELS=false;W=Math.min(Math.floor((iw-40)/S),Math.round(H*1.6));}W=Math.max(W,Math.min(Math.floor(iw/S),Math.round(H*.75)));}
+ else{PANELS=false;S=Math.max(1,Math.round(Math.min(iw,ih)/180));W=Math.min(Math.ceil(iw/S),Math.round(Math.ceil(ih/S)*2.3));H=Math.ceil(ih/S);}
+ OX=Math.max(0,Math.floor((iw-W*S)/2));document.body.classList.toggle('desk',DESK);document.body.classList.toggle('panels',PANELS);
+ cv.width=W;cv.height=H;cv.style.width=W*S+'px';cv.style.height=H*S+'px';cv.style.left=OX+'px';g.imageSmoothingEnabled=false;
+ if(PANELS){const pl=document.getElementById('pl'),pr=document.getElementById('pr');pl.style.left=Math.max(12,OX-228-40)+'px';pr.style.left=(OX+W*S+40)+'px';}
  const cs=getComputedStyle(probe);TOPI=Math.ceil(parseFloat(cs.paddingTop)/S)||0;BOTI=Math.ceil(parseFloat(cs.paddingBottom)/S)||0;
  CX=W>>1;GROUND=H-Math.max(22,Math.round(H*.09))-BOTI;HH=clamp(Math.round((GROUND-TOPI)*.24),34,80);HW=Math.min(Math.round(W*.44),Math.round(HH*3.4));PEAK=GROUND-HH;MX=CX;MY=PEAK-6;const sky=MY-TOPI;SHOT_V=Math.max(215,Math.sqrt(2*120*sky*1.2));GREN_V=Math.max(260,Math.sqrt(2*165*sky*1.05));buildScene();}
 function buildScene(){
@@ -178,7 +221,7 @@ function burst(x,y,col,n=12,sp=60){for(let i=0;i<n;i++){const a=R()*6.28,v=R()*s
 function pop(x,y,s,col='#f4f0e8'){pops.push({x:clamp(x,tw(s)/2+2,W-tw(s)/2-2),y,s,col,life:1.1});}
 function hurt(){if(inv>0||state!=='play')return;if(pw.shield>0){pw.shield--;inv=.6;sfx('hit');burst(MX,MY,'#4a8aff',16,60);pop(MX,MY-12,'SCHILD','#4a8aff');return;}
  hp--;inv=1.3;shake=7;flashT=.18;combo=0;mult=1;sfx('hurt');buzz(120);burst(MX,MY,'#c0392b',20,80);if(hp<=0)gameOver();}
-function gameOver(){state='over';overT=0;ptr.down=false;chargeSound(false);sfx('over');buzz(400);burst(MX,MY,'#ffd94a',40,120);burst(MX,MY,'#c0392b',40,90);if(score>best){best=score;store.set('ls_best',best);}}
+function gameOver(){state='over';overT=0;ptr.down=false;chargeSound(false);sfx('over');buzz(400);burst(MX,MY,'#ffd94a',40,120);burst(MX,MY,'#c0392b',40,90);if(score>best){best=score;store.set('ls_best',best);showBest();}}
 function damage(e,d){if(e.dead)return false;if(e.type==='boss'&&e.eye>0)d*=2;e.hp-=d;e.flash=.08;if(e.hp<=0){kill(e);return true;}sfx('hit');return false;}
 function kill(e,quiet){e.dead=true;combo++;mult=Math.min(8,1+Math.floor(combo/5));const p=e.pts*mult;score+=p;pop(e.x,e.y-8,'+'+p,mult>1?'#ffd94a':'#f4f0e8');
  if(e.type==='boss'){burst(e.x,e.y,'#ff3a30',90,150);burst(e.x,e.y,'#f4f0e8',40,100);shake=12;flashT=.3;sfx('big');buzz(300);if(hp<maxHp){hp++;pop(MX,MY-16,'LEBEN +1','#ff5a5a');}}
@@ -213,9 +256,9 @@ function collect(c){sfx('power');burst(c.x,c.y,PUC[c.k],18,60);pop(c.x,c.y-10,PU
  else if(c.k==='jam'){sfx('jam');jamT=.6;flashT=.12;for(const e of enemies){if(FLY.has(e.type)&&!e.dis){e.dis=true;e.vy=-10;e.vx=rnd(-20,20);}if(e.type==='boss')e.stun=3.5;}for(const b of eshots)b.dead=true;}}
 
 /* ---------- Eingabe ---------- */
-const toL=e=>({x:e.clientX/S,y:e.clientY/S});
+const toL=e=>({x:(e.clientX-OX)/S,y:e.clientY/S});
 const heldFor=()=>(performance.now()-ptr.t0)/1000;
-addEventListener('pointerdown',e=>{e.preventDefault();ac();const p=toL(e);
+addEventListener('pointerdown',e=>{ac();if(e.target!==cv)return;e.preventDefault();const p=toL(e);
  for(const b of btns)if(p.x>=b.x-3&&p.x<=b.x+b.w+3&&p.y>=b.y-3&&p.y<=b.y+b.h+3){sfx('ui');b.fn();return;}
  if(state!=='play')return;if(paused){paused=false;return;}
  if(ptr.down)return;ptr.id=e.pointerId;ptr.down=true;ptr.sx=ptr.x=p.x;ptr.sy=ptr.y=p.y;ptr.t0=performance.now();},{passive:false});
@@ -359,10 +402,12 @@ function drawTitle(){overlay(.45);const big=W>=230?3:2,cy=TOPI+Math.max(14,(PEAK
  txtS('LETZTES',CX,cy,'#f4f0e8',big,'c');txtS('SIGNAL',CX,cy+7*big,'#ff3a30',big,'c');
  let y=cy+15*big+4;y=wrap('DIE KI HAT DIE MACHT ÜBERNOMMEN. DU BIST DER LETZTE MENSCH. HALTE DEN SCHROTTBERG.',CX,y,'#d8d0c8',W-20)+4;
  const bw=Math.min(120,W-30),bx=CX-bw/2|0;button('START',bx,y,bw,15,()=>newGame(),'#ffd94a',2);y+=21;
- y=wrap('KURZ TIPPEN: EINZELSCHUSS ZUM FINGER',CX,y,'#58c8ff',W-16)+1;
- y=wrap('HALTEN: GRANATE LADEN. ZIEHEN WIE EINE SCHLEUDER, LOSLASSEN = WURF',CX,y,'#ff8a2a',W-16)+1;
- y=wrap('LÄNGER LADEN = GRÖSSERE EXPLOSION. AUF DIE PARABEL ACHTEN!',CX,y,'#ffd94a',W-16)+3;
- wrap('KISTEN ABSCHIESSEN: ESP, DROHNENSTÖRER, SCHILD, STREUFEUER, MEDKIT',CX,y,'#b070ff',W-16);
+ if(!PANELS){const mw=Math.min(W-16,230);
+ y=wrap(DESK?'KLICK: EINZELSCHUSS IM BOGEN':'KURZ TIPPEN: EINZELSCHUSS ZUM FINGER',CX,y,'#58c8ff',mw)+1;
+ y=wrap(DESK?'MAUSTASTE HALTEN: GRANATE LADEN. ZIEHEN WIE EINE SCHLEUDER, LOSLASSEN = WURF':'HALTEN: GRANATE LADEN. ZIEHEN WIE EINE SCHLEUDER, LOSLASSEN = WURF',CX,y,'#ff8a2a',mw)+1;
+ y=wrap('LÄNGER LADEN = GRÖSSERE EXPLOSION. AUF DIE PARABEL ACHTEN!',CX,y,'#ffd94a',mw)+3;
+ wrap('KISTEN ABSCHIESSEN: ESP, DROHNENSTÖRER, SCHILD, STREUFEUER, MEDKIT',CX,y,'#b070ff',mw);}
+ else wrap(DESK?'ENTER ODER KLICK AUF START':'',CX,y,'#a8aeb6',W-16);
  txtS('BESTWERT '+best,CX,GROUND+6,'#ffd94a',1,'c');}
 function wrapBig(s,y){if(tw(s,2)<=W-8){txtS(s,CX,y,'#ff3a30',2,'c');return y+16;}const p=s.split(' ');txtS(p[0],CX,y,'#ff3a30',2,'c');txtS(p.slice(1).join(' '),CX,y+12,'#ff3a30',2,'c');return y+28;}
 function drawOver(){overlay(Math.min(.72,overT*.5));let y=TOPI+Math.max(20,(PEAK-TOPI)*.2|0);
@@ -380,6 +425,14 @@ function render(){btns=[];
  if(state==='over')drawOver();
  iconBtns();}
 
+function showBest(){const b=document.getElementById('bestv');if(b)b.textContent=best;}
+(function fillPanels(){const sc=3,mkI=(img,f)=>{const c=document.createElement('canvas');c.className='ic';c.width=img.width*sc;c.height=img.height*sc;const x=c.getContext('2d');x.imageSmoothingEnabled=false;x.drawImage(img,0,0,c.width,c.height);return c;};
+ const foes=[['crawl','Kriecher','klettern als Trupp den Berg hoch'],['drone','Drohnen','fliegen in V-Formation an'],['nano','Nano-Schwarm','viele kleine Teile, ideal für Granaten'],['gun','Kampfdrohne','hält Abstand und feuert Laser'],['walker','Mörser-Mech','schießt vom Boden im Bogen'],['kami','Kamikaze','blinkt auf und stürzt herab']];
+ const dl=document.getElementById('foes');for(const[k,n,d]of foes){const dt=document.createElement('dt');dt.appendChild(mkI(SPR[k][0].n));const dd=document.createElement('dd');dd.innerHTML='<b style="color:#f4f0e8;font-weight:400">'+n+'</b><br>'+d;dl.append(dt,dd);}
+ const pd=document.getElementById('pups'),desc={esp:'Zeitlupe, Schüsse suchen ihr Ziel',jam:'alle Flugroboter stürzen ab',shield:'fängt zwei Treffer ab',spread:'drei Schüsse oder Granaten',med:'ein Leben zurück'};
+ for(const k of['esp','jam','shield','spread','med']){const c=document.createElement('canvas');c.className='ic';c.width=c.height=27;const x=c.getContext('2d');x.fillStyle=PUC[k];x.fillRect(0,0,27,27);x.fillStyle='#0a0610';x.fillRect(3,3,21,21);x.fillStyle=PUC[k];ICON[k].forEach((r,j)=>[...r].forEach((ch,i)=>{if(ch!=='.')x.fillRect(6+i*3,6+j*3,3,3);}));
+  const dt=document.createElement('dt');dt.appendChild(c);const dd=document.createElement('dd');dd.innerHTML='<b style="color:'+PUC[k]+';font-weight:400">'+PUN[k]+'</b><br>'+desc[k];pd.append(dt,dd);}
+ showBest();})();
 layout();
 let last=performance.now();
 function loop(now){const dt=Math.min(1/30,(now-last)/1000);last=now;update(dt);render();requestAnimationFrame(loop);}
