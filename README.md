@@ -1,15 +1,19 @@
 # Letztes Signal
 
-**Die KI hat die Macht übernommen. Du bist der letzte Mensch. Halte den Schrottberg.**
+**Die letzte Schlacht gegen die KI ist verloren. Du bist der letzte Überlebende. Verteidige die letzten freien Computer.**
 
-Ein 16-Bit-Arcade-Shooter direkt im Browser: Du stehst auf einem Berg aus Elektroschrott, und die Maschinen kommen in Wellen. Mit Schüssen und aufgeladenen Granaten wehrst du Kriecher, Drohnen, Nano-Schwärme und Mörser-Mechs ab, bis der Wächter selbst erscheint.
+Die Städte brennen. Über den Ruinen ragt der Turm der KI, ihr rotes Auge sieht alles. Ihre Roboter und Drohnen haben jedes Netz, jedes Gerät und jede Fabrik übernommen. Nur ein Berg ist ihr entgangen: alte Rechner, Röhrenmonitore und Platinen, die nie am Netz hingen. Es sind die letzten freien Computer der Welt.
+
+Oben auf diesem Berg steht der letzte Überlebende der Menschheit. Solange er durchhält, senden die alten Maschinen noch ein Signal hinaus, vielleicht hört es ja jemand. Die KI will es zum Schweigen bringen und schickt alles, was sie hat: Kriecher-Trupps, Drohnen-Staffeln, Nano-Schwärme, Mörser-Mechs und schließlich den Wächter selbst.
+
+**Letztes Signal** ist ein 16-Bit-Arcade-Shooter direkt im Browser. Mit Einzelschüssen und aufgeladenen Granaten hältst du Welle um Welle stand, bis das Signal verstummt.
 
 ### ▶ [Jetzt spielen](https://jjochum-code.github.io/letztes-signal/)
 
 <p align="center">
-  <img src="screenshots/titel.jpg" width="300" alt="Titelbildschirm: der Schrottberg vor der brennenden Stadt, am Horizont der Turm der KI">
+  <img src="screenshots/titel.jpg" width="300" alt="Titelbildschirm: der Berg aus den letzten freien Computern vor der brennenden Stadt, am Horizont der Turm der KI">
   &nbsp;&nbsp;
-  <img src="screenshots/spiel.jpg" width="300" alt="Spielszene: eine Granate explodiert, während ein Kriecher-Trupp den Schrottberg hochklettert">
+  <img src="screenshots/spiel.jpg" width="300" alt="Spielszene: eine Granate explodiert, während ein Kriecher-Trupp den Computerberg hochklettert">
 </p>
 
 <p align="center">
@@ -35,7 +39,7 @@ Am Rechner geht das Gleiche mit der Maus. Dazu: `P` Pause, `M` Ton an/aus, `Ente
 
 | Gegner | Verhalten |
 |---|---|
-| **Kriecher** | kommen als Trupp und klettern den Schrottberg hoch |
+| **Kriecher** | kommen als Trupp und klettern den Computerberg hoch |
 | **Drohnen** | fliegen in V-Formation direkt auf dich zu |
 | **Nano-Schwärme** | bis zu 16 kleine Teile, ideal für Granaten |
 | **Kampfdrohnen** | halten Abstand und feuern Laser |
@@ -60,7 +64,7 @@ Versorgungskisten fallen am Fallschirm herunter. Schieß sie ab, um sie einzusam
 ## Technik
 
 - **Eine einzige Datei:** `index.html` mit HTML, CSS und JavaScript, ohne Frameworks, Bibliotheken oder Build-Schritt.
-- **Grafik aus Code:** Alle Sprites sind als Zeichen-Raster im Quelltext definiert und werden beim Start in Canvas-Bilder umgewandelt. Stadt-Silhouette, KI-Turm und Schrottberg mit Monitoren, Platinen, Reifen und Kabeln erzeugt ein fester Zufallsgenerator. Die Pixelschrift (3×5) ist ebenfalls handgebaut.
+- **Grafik aus Code:** Alle Sprites sind als Zeichen-Raster im Quelltext definiert und werden beim Start in Canvas-Bilder umgewandelt. Stadt-Silhouette, KI-Turm und der Computerberg mit Monitoren, Platinen, Reifen und Kabeln erzeugt ein fester Zufallsgenerator. Die Pixelschrift (3×5) ist ebenfalls handgebaut.
 - **Sound aus Code:** Effekte und Chiptune-Musik entstehen live mit der Web Audio API (Oszillatoren und gefiltertes Rauschen), ohne Audiodateien. Im Bosskampf wird die Musik schneller.
 - **Responsive für alle Geräte:** Das Layout passt sich an Bildschirmgröße, Ausrichtung und Eingabeart an, ob Finger oder Maus.
 - **Am Desktop:** Mit Maus wird das Spielfeld zu einem Arcade-Bildschirm in der Mitte. Auf breiten Bildschirmen zeigen Seitenpaneele Steuerung, Tasten, Bestwert, alle Gegner als Pixel-Sprites und die Power-ups.
