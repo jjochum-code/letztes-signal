@@ -2,7 +2,7 @@
 
 **Die KI hat die Macht übernommen. Du bist der letzte Mensch. Halte den Schrottberg.**
 
-Ein 16-Bit-Arcade-Shooter für Handy, Tablet und Desktop, direkt im Browser: Du stehst auf einem Berg aus Elektroschrott, und die Maschinen kommen in Wellen. Mit Schüssen und aufgeladenen Granaten wehrst du Kriecher, Drohnen, Nano-Schwärme und Mörser-Mechs ab, bis der Wächter selbst erscheint.
+Ein 16-Bit-Arcade-Shooter direkt im Browser: Du stehst auf einem Berg aus Elektroschrott, und die Maschinen kommen in Wellen. Mit Schüssen und aufgeladenen Granaten wehrst du Kriecher, Drohnen, Nano-Schwärme und Mörser-Mechs ab, bis der Wächter selbst erscheint.
 
 ### ▶ [Jetzt spielen](https://jjochum-code.github.io/letztes-signal/)
 
