@@ -79,3 +79,7 @@ open letztes-signal/index.html
 ```
 
 Kein Server nötig, die Datei läuft direkt im Browser.
+
+## Lizenz
+
+MIT, siehe [LICENSE](LICENSE).
