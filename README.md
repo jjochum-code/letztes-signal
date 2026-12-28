@@ -1,5 +1,12 @@
 # Letztes Signal
 
+[![CI](https://github.com/jjochum-code/letztes-signal/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/jjochum-code/letztes-signal/actions/workflows/ci.yml)
+[![Codequalität](https://jjochum-code.github.io/letztes-signal/badges/qualitaet.svg)](https://github.com/jjochum-code/letztes-signal/actions/workflows/ci.yml?query=branch%3Amain)
+[![Testabdeckung](https://jjochum-code.github.io/letztes-signal/badges/abdeckung.svg)](https://github.com/jjochum-code/letztes-signal/actions/workflows/ci.yml?query=branch%3Amain)
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/jjochum-code/letztes-signal/badge)](https://scorecard.dev/viewer/?uri=github.com/jjochum-code/letztes-signal)
+[![Version](https://jjochum-code.github.io/letztes-signal/badges/version.svg)](https://github.com/jjochum-code/letztes-signal/releases)
+[![Lizenz](https://jjochum-code.github.io/letztes-signal/badges/lizenz.svg)](LICENSE)
+
 **Die letzte Schlacht gegen die KI ist verloren. Du bist der letzte Überlebende. Verteidige die letzten freien Computer.**
 
 Die Städte brennen. Über den Ruinen ragt der Turm der KI, ihr rotes Auge sieht alles. Ihre Roboter und Drohnen haben jedes Netz, jedes Gerät und jede Fabrik übernommen. Nur ein Berg ist ihr entgangen: alte Rechner, Röhrenmonitore und Platinen, die nie am Netz hingen. Es sind die letzten freien Computer der Welt.
@@ -91,6 +98,10 @@ npm ci && npm run lint    # ESLint für den Code in index.html
 ```
 
 Beides läuft auf GitHub bei jedem Push; nur wenn es auf `main` grün ist, geht das Spiel online.
+
+Bei jedem Push berechnet die CI außerdem Codequalität (CodeQL) und Testabdeckung und zeichnet daraus die Badges oben. Die Funde stehen in der Zusammenfassung des CI-Laufs, die Berechnung in `scripts/score.js`.
+
+Neue Version veröffentlichen: auf GitHub **Actions → Release → Run workflow**.
 
 ## Lizenz
 

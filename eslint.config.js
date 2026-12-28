@@ -7,7 +7,7 @@ const scriptAusHtml = {
   meta: { name: 'script-aus-html' },
   preprocess(text) {
     let code = '', ende = 0;
-    for (const m of text.matchAll(/(<script\b[^>]*>)([\s\S]*?)<\/script>/gi)) {
+    for (const m of text.matchAll(/(<script\b[^>]*>)([\s\S]*?)<\/script\b[^>]*>/gi)) {
       const start = m.index + m[1].length;
       code += text.slice(ende, start).replace(/[^\r\n]/g, ' ') + m[2];
       ende = start + m[2].length;
@@ -34,7 +34,7 @@ module.exports = [
     },
   },
   {
-    files: ['tests/**/*.js', 'eslint.config.js'],
+    files: ['tests/**/*.js', 'scripts/**/*.js', 'eslint.config.js'],
     languageOptions: { sourceType: 'commonjs', globals: globals.node },
   },
 ];
