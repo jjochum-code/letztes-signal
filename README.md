@@ -64,6 +64,7 @@ Versorgungskisten fallen am Fallschirm herunter. Schieß sie ab, um sie einzusam
 ## Technik
 
 - **Eine einzige Datei:** `index.html` mit HTML, CSS und JavaScript, ohne Frameworks, Bibliotheken oder Build-Schritt.
+- **Keine fremden Server:** Auch die Schrift der Seitenpaneele steckt in der Datei. Das Spiel lädt nichts aus dem Internet nach.
 - **Grafik aus Code:** Alle Sprites sind als Zeichen-Raster im Quelltext definiert und werden beim Start in Canvas-Bilder umgewandelt. Stadt-Silhouette, KI-Turm und der Computerberg mit Monitoren, Platinen, Reifen und Kabeln erzeugt ein fester Zufallsgenerator. Die Pixelschrift (3×5) ist ebenfalls handgebaut.
 - **Sound aus Code:** Effekte und Chiptune-Musik entstehen live mit der Web Audio API (Oszillatoren und gefiltertes Rauschen), ohne Audiodateien. Im Bosskampf wird die Musik schneller.
 - **Responsive für alle Geräte:** Das Layout passt sich an Bildschirmgröße, Ausrichtung und Eingabeart an, ob Finger oder Maus.
@@ -80,6 +81,17 @@ open letztes-signal/index.html
 
 Kein Server nötig, die Datei läuft direkt im Browser.
 
+## Prüfungen
+
+Das Spiel selbst braucht kein npm. Wer am Code arbeitet, kann vorher prüfen (Node 22 oder neuer):
+
+```bash
+npm test                  # lädt nichts von fremden Servern
+npm ci && npm run lint    # ESLint für den Code in index.html
+```
+
+Beides läuft auf GitHub bei jedem Push; nur wenn es auf `main` grün ist, geht das Spiel online.
+
 ## Lizenz
 
-MIT, siehe [LICENSE](LICENSE).
+MIT, siehe [LICENSE](LICENSE). Die eingebettete Schrift [Silkscreen](https://github.com/googlefonts/silkscreen) steht unter der SIL Open Font License, siehe [LICENSE-Silkscreen.txt](LICENSE-Silkscreen.txt).
