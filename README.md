@@ -4,7 +4,6 @@
 [![Codequalität](https://jjochum-code.github.io/letztes-signal/badges/qualitaet.svg)](https://github.com/jjochum-code/letztes-signal/actions/workflows/ci.yml?query=branch%3Amain)
 [![Testabdeckung](https://jjochum-code.github.io/letztes-signal/badges/abdeckung.svg)](https://github.com/jjochum-code/letztes-signal/actions/workflows/ci.yml?query=branch%3Amain)
 [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/jjochum-code/letztes-signal/badge)](https://scorecard.dev/viewer/?uri=github.com/jjochum-code/letztes-signal)
-[![Version](https://jjochum-code.github.io/letztes-signal/badges/version.svg)](https://github.com/jjochum-code/letztes-signal/releases)
 [![Lizenz](https://jjochum-code.github.io/letztes-signal/badges/lizenz.svg)](LICENSE)
 
 **Die letzte Schlacht gegen die KI ist verloren. Du bist der letzte Überlebende. Verteidige die letzten freien Computer.**
